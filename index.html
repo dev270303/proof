@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1412">
+<title>Proof — stop going back to check the lock</title>
+<meta name="description" content="Leaving home? Snap a quick photo of the locked door, the gas knob, the iron. When the doubt hits on the way, check your phone, not the door.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="app.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<div id="app">
+
+  <!-- HOME -->
+  <section id="home" class="screen">
+    <header class="top">
+      <div class="brand"><span class="seal" aria-hidden="true">✓</span>Proof</div>
+      <button class="icon-btn" id="openSettings" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    </header>
+
+    <div class="last" id="lastCard"></div>
+
+    <h2 class="section-h">Start a check</h2>
+    <div class="routines" id="routines"></div>
+
+    <h2 class="section-h">Earlier <button class="link" id="seeAll">See all</button></h2>
+    <ul class="history" id="recent"></ul>
+
+    <p class="privacy">Photos stay on this phone only. Nothing is uploaded, ever. Old checks clear themselves after <b id="keepDays">7</b> days.</p>
+  </section>
+
+  <!-- CAMERA FLOW -->
+  <section id="shoot" class="screen dark hidden" aria-live="polite">
+    <video id="video" playsinline muted autoplay></video>
+    <canvas id="grab" hidden></canvas>
+    <div class="shoot-top">
+      <button class="icon-btn ghost" id="quitShoot" aria-label="Stop the check"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+      <div class="steps" id="steps"></div>
+    </div>
+    <div class="prompt">
+      <span class="prompt-emoji" id="pEmoji">🔒</span>
+      <h2 id="pName">Front door locked</h2>
+      <p id="pHint">Point at it and tap the button</p>
+    </div>
+    <div class="nocam hidden" id="noCam">
+      <p>Camera isn't available here.</p>
+      <label class="btn lime">Take a photo instead<input type="file" accept="image/*" capture="environment" id="fileCam" hidden></label>
+    </div>
+    <div class="shoot-bar">
+      <button class="pill" id="skipBtn">Skip</button>
+      <button class="shutter" id="shutter" aria-label="Take the proof photo"><span></span></button>
+      <button class="pill" id="flipBtn" aria-label="Switch camera"><svg viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3v12H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 13a3 3 0 0 1 5.2-2M15 13a3 3 0 0 1-5.2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="stamp hidden" id="stamp"><b>PROOF</b><small id="stampTime">9:41 PM</small></div>
+    <div class="flash" id="flash"></div>
+  </section>
+
+  <!-- DONE -->
+  <section id="done" class="screen hidden">
+    <div class="done-in">
+      <div class="big-seal" aria-hidden="true">✓</div>
+      <h1 id="doneTitle">All 5 checked.</h1>
+      <p id="doneSub">Saved at 9:42 PM. Off you go.</p>
+      <div class="strip" id="doneStrip"></div>
+      <button class="btn lime wide" id="doneBtn">Done</button>
+    </div>
+  </section>
+
+  <!-- VIEW A CHECK -->
+  <section id="view" class="screen hidden">
+    <header class="top">
+      <button class="icon-btn" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="view-h"><b id="vTitle">Leaving home</b><span id="vWhen">Today, 9:42 PM</span></div>
+      <button class="icon-btn" id="delCheck" aria-label="Delete this check"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </header>
+    <ul class="proofs" id="proofs"></ul>
+  </section>
+
+  <!-- HISTORY -->
+  <section id="all" class="screen hidden">
+    <header class="top">
+      <button class="icon-btn" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="view-h"><b>All checks</b><span id="allCount"></span></div>
+      <span></span>
+    </header>
+    <ul class="history" id="allList"></ul>
+  </section>
+
+  <!-- SETTINGS / EDIT ROUTINES -->
+  <section id="settings" class="screen hidden">
+    <header class="top">
+      <button class="icon-btn" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="view-h"><b>Your checklists</b><span>Tap a list to edit it</span></div>
+      <span></span>
+    </header>
+    <div id="editors"></div>
+    <button class="btn ghost wide" id="addRoutine">+ New checklist</button>
+    <div class="setting">
+      <label for="keepSel">Keep checks for</label>
+      <select id="keepSel"><option value="1">1 day</option><option value="3">3 days</option><option value="7">7 days</option><option value="30">30 days</option><option value="0">Forever</option></select>
+    </div>
+    <div class="setting">
+      <label for="nudgeTime">Daily nudge to check before bed</label>
+      <input type="time" id="nudgeTime"><button class="pill dark" id="nudgeOff">Off</button>
+    </div>
+    <div class="setting">
+      <label>Stamp the time on photos</label>
+      <button class="toggle" id="stampToggle" role="switch" aria-checked="true"><span></span></button>
+    </div>
+    <p class="privacy">Proof is open source and works offline. Made by Dev Agarwal.</p>
+  </section>
+
+  <!-- PHOTO LIGHTBOX -->
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-label="Photo"><img id="lbImg" alt=""><p id="lbCap"></p></div>
+  <div class="toast hidden" id="toast" role="status"></div>
+</div>
+</body>
+</html>
